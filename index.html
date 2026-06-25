@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEDBI / AAFAF — Proceso AS-IS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D2D5E;
+    --navy-deep: #081d3e;
+    --navy-mid: #163a6e;
+    --blue: #0078BF;
+    --gold: #C49A2A;
+    --gold-light: #f5e9c8;
+    --gold-pale: #fdf8ec;
+    --white: #FFFFFF;
+    --off-white: #F8F7F4;
+    --gray-bg: #F0F1F3;
+    --gray-border: #D1D5DB;
+    --gray-light: #E5E7EB;
+    --text-dark: #0D2D5E;
+    --text-body: #2C3A4A;
+    --text-muted: #6B7280;
+    --text-muted2: #9CA3AF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--off-white);
+    color: var(--text-body);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    background: var(--navy);
+    padding: 0 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    flex-shrink: 0;
+  }
+  .masthead-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .masthead-seal { display: none; }
+  .masthead-id {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.9);
+    text-transform: uppercase;
+  }
+  .masthead-id span { color: rgba(196,154,42,0.85); }
+  .masthead-right {
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.08em;
+    font-weight: 400;
+  }
+  .gold-stripe { height: 3px; background: linear-gradient(90deg, var(--gold) 0%, #e8c060 50%, var(--gold) 100%); flex-shrink: 0; }
+
+  /* ── HERO BAND ── */
+  .hero {
+    background: var(--navy);
+    padding: 32px 52px 36px;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(196,154,42,0.04));
+    pointer-events: none;
+  }
+  /* PROCESO AS-IS watermark removed */
+  .hero-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hero-meta-item::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.9;
+    flex-shrink: 0;
+  }
+  .hero-meta-item:first-child::before { display: none; }
+
+  /* ── ACTOR STRIP ── */
+  .actor-strip {
+    background: var(--navy-deep);
+    padding: 10px 52px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .actor-strip-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+    margin-right: 8px;
+    white-space: nowrap;
+  }
+  .actor-tag {
+    font-size: 10px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    padding: 3px 10px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 2px;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  .actor-tag.exception {
+    color: rgba(196,154,42,0.8);
+    border-color: rgba(196,154,42,0.25);
+  }
+
+  /* ── MAIN ── */
+  .main {
+    flex: 1;
+    padding: 36px 52px 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── ETAPA LABEL ── */
+  .etapa-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .etapa-label-text {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--navy);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .etapa-label-line {
+    flex: 1;
+    height: 1px;
+    background: var(--gray-border);
+  }
+  .etapa-label-line-left { width: 0; flex: none; }
+
+  /* ── FLOW ROW ── */
+  .flow-section { margin-bottom: 0; }
+
+  .flow-row {
+    display: flex;
+    align-items: stretch;
+    position: relative;
+    margin-bottom: 0;
+    gap: 0;
+  }
+
+  /* the gold connector line */
+  .flow-track {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    top: 20px;
+    height: 2px;
+    background: var(--gold);
+    opacity: 0.35;
+    z-index: 0;
+  }
+  .flow-row-2 .flow-track {
+    opacity: 0.35;
+  }
+
+  /* connector between rows */
+  .row-bridge {
+    height: 28px;
+  }
+  .row-bridge-tag { display: none; }
+
+  /* individual step */
+  .flow-step {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+    padding: 0 8px;
+    display: flex;
+    flex-direction: column;
+    animation: riseIn 0.5s ease both;
+  }
+  .flow-step:first-child { padding-left: 0; }
+  .flow-step:last-child { padding-right: 0; }
+
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .flow-row .flow-step:nth-child(1) { animation-delay: 0.06s; }
+  .flow-row .flow-step:nth-child(2) { animation-delay: 0.12s; }
+  .flow-row .flow-step:nth-child(3) { animation-delay: 0.18s; }
+  .flow-row .flow-step:nth-child(4) { animation-delay: 0.24s; }
+  .flow-row .flow-step:nth-child(5) { animation-delay: 0.30s; }
+  .flow-row-2 .flow-step:nth-child(1) { animation-delay: 0.36s; }
+  .flow-row-2 .flow-step:nth-child(2) { animation-delay: 0.42s; }
+  .flow-row-2 .flow-step:nth-child(3) { animation-delay: 0.48s; }
+  .flow-row-2 .flow-step:nth-child(4) { animation-delay: 0.54s; }
+
+  /* step number — proud of card */
+  .step-num-wrap {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    margin-bottom: -14px;
+  }
+  .step-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+    border: 2px solid var(--white);
+    box-shadow: 0 2px 8px rgba(13,45,94,0.25);
+    letter-spacing: 0.02em;
+    position: relative;
+    z-index: 3;
+  }
+  .flow-step:hover .step-num,
+  .flow-step.active .step-num {
+    background: var(--gold);
+    border-color: var(--white);
+    box-shadow: 0 4px 16px rgba(196,154,42,0.4);
+    transform: scale(1.1) translateY(-2px);
+  }
+
+  /* step card */
+  .step-card {
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-top: 3px solid var(--navy);
+    border-radius: 3px;
+    padding: 22px 14px 14px;
+    cursor: pointer;
+    transition: box-shadow 0.2s, border-top-color 0.2s, transform 0.15s;
+    box-shadow: 0 2px 6px rgba(13,45,94,0.07);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .flow-step:hover .step-card {
+    box-shadow: 0 6px 20px rgba(13,45,94,0.14);
+    border-top-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  .flow-step.active .step-card {
+    border-top-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(196,154,42,0.25), 0 6px 20px rgba(13,45,94,0.12);
+  }
+
+  .card-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: rgba(255,255,255,0.9);
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+    align-self: flex-start;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.3;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .card-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 10px;
+    flex: 1;
+  }
+  .card-divider { height: 1px; background: var(--gray-light); margin-bottom: 8px; }
+  .card-legal {
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--text-muted2);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .card-exception {
+    margin-top: 8px;
+    border-left: 2px solid var(--gold);
+    padding: 5px 8px;
+    background: var(--gold-pale);
+    font-size: 10px;
+    color: var(--text-body);
+    font-style: italic;
+    line-height: 1.4;
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    margin-top: 32px;
+    padding: 14px 52px;
+    border-top: 1px solid var(--gray-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-shrink: 0;
+  }
+  .site-footer span {
+    font-size: 10px;
+    color: var(--text-muted2);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── OVERLAY ── */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8,29,62,0.5);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(2px);
+  }
+  .overlay.active { opacity: 1; pointer-events: all; }
+
+  /* ── PANEL ── */
+  .panel {
+    position: fixed;
+    top: 0; right: 0;
+    width: 680px;
+    height: 100vh;
+    background: var(--white);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: -12px 0 40px rgba(8,29,62,0.2);
+  }
+  .panel.open { transform: translateX(0); }
+
+  .panel-topbar {
+    background: var(--navy);
+    padding: 0 28px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .panel-back {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    font-weight: 500;
+    background: none;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.01em;
+    transition: color 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .panel-back:hover { color: var(--white); }
+  .panel-counter {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+  .panel-gold { height: 3px; background: var(--gold); flex-shrink: 0; }
+
+  .panel-nav {
+    padding: 14px 28px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid var(--gray-light);
+    flex-shrink: 0;
+    background: var(--off-white);
+  }
+  .panel-nav-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--text-muted2);
+    text-transform: uppercase;
+    margin-right: 6px;
+  }
+  .nav-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1.5px solid var(--gray-border);
+    letter-spacing: 0.02em;
+  }
+  .nav-dot:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .nav-dot.active { background: var(--gold); color: var(--white); border-color: var(--gold); box-shadow: 0 2px 8px rgba(196,154,42,0.35); }
+
+  .panel-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 28px 28px 20px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gray-border) transparent;
+  }
+  .panel-body::-webkit-scrollbar { width: 4px; }
+  .panel-body::-webkit-scrollbar-thumb { background: var(--gray-border); border-radius: 2px; }
+
+  .panel-step-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .panel-badge {
+    background: var(--navy);
+    color: var(--white);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+  .panel-step-label {
+    font-size: 10px;
+    color: var(--text-muted2);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .panel-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .panel-rule { height: 1px; background: var(--gray-light); margin-bottom: 24px; }
+
+  .panel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0 28px;
+  }
+  .panel-col { display: flex; flex-direction: column; gap: 22px; }
+
+  .p-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid var(--navy);
+    opacity: 0.7;
+  }
+  .p-text {
+    font-size: 12.5px;
+    color: var(--text-body);
+    line-height: 1.65;
+  }
+
+  .law-card {
+    border: 1px solid var(--gray-border);
+    border-left: 3px solid var(--navy);
+    border-radius: 0 3px 3px 0;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+  .law-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .law-desc { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+
+  .doc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 10px;
+    border: 1px solid var(--gray-light);
+    border-radius: 2px;
+    margin-bottom: 5px;
+    font-size: 11.5px;
+    color: var(--text-body);
+    line-height: 1.4;
+    background: var(--off-white);
+  }
+  .doc-item::before {
+    content: '—';
+    color: var(--text-muted2);
+    font-size: 10px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-weight: 600;
+  }
+
+  .hallazgo {
+    border-left: 3px solid var(--gold);
+    background: var(--gold-pale);
+    padding: 14px 14px;
+    border-radius: 0 3px 3px 0;
+  }
+  .hallazgo-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #8B6914;
+    margin-bottom: 6px;
+  }
+  .hallazgo-text { font-size: 12px; color: var(--text-body); line-height: 1.65; }
+
+  .actor-card {
+    border: 1px solid var(--gray-border);
+    border-radius: 3px;
+    padding: 10px 12px;
+    background: var(--off-white);
+  }
+  .actor-name { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .actor-role { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+
+  .excepcion {
+    border-left: 2px solid var(--gold);
+    padding: 10px 12px;
+    background: var(--gold-pale);
+    border-radius: 0 3px 3px 0;
+  }
+  .excepcion-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8B6914;
+    margin-bottom: 4px;
+  }
+  .excepcion-text { font-size: 11.5px; color: var(--text-body); font-style: italic; line-height: 1.5; }
+
+  .panel-footer {
+    padding: 14px 28px;
+    border-top: 1px solid var(--gray-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    background: var(--off-white);
+  }
+  .panel-footer button {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--navy);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 6px 0;
+    border-bottom: 1.5px solid transparent;
+    transition: border-color 0.15s;
+    letter-spacing: 0.01em;
+  }
+  .panel-footer button:hover { border-color: var(--navy); }
+  .panel-footer button:disabled { color: var(--text-muted2); cursor: default; border-color: transparent; }
+  .panel-footer .btn-next { color: var(--blue); }
+  .panel-footer .btn-next:hover { border-color: var(--blue); }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-left">
+    <div class="masthead-id">AAFAF / <span>CEDBI</span></div>
+  </div>
+  <div class="masthead-right">PRITS · 2026</div>
+</header>
+<div class="gold-stripe"></div>
+
+<!-- HERO BAND -->
+<div class="hero">
+  <div class="hero-eyebrow">Proceso AS-IS</div>
+  <h1>Adquisición y Arrendamiento<br>de Propiedades Públicas</h1>
+  <div class="hero-meta">
+    <div class="hero-meta-item">Flujo completo</div>
+    <div class="hero-meta-item">9 pasos</div>
+    <div class="hero-meta-item">Estado actual del sistema</div>
+    <div class="hero-meta-item">Haga clic en cualquier paso para ver los detalles</div>
+  </div>
+</div>
+
+<!-- ACTOR STRIP -->
+<div class="actor-strip">
+  <div class="actor-strip-label">Actores</div>
+  <div class="actor-tag">CEDBI</div>
+  <div class="actor-tag">Cliente</div>
+  <div class="actor-tag">Dir. Ejecutiva</div>
+  <div class="actor-tag">Junta / Resolución</div>
+  <div class="actor-tag">Todas las partes</div>
+  <div class="actor-tag exception">Excepción</div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- ROW 1 -->
+  <div class="flow-section">
+    <div class="etapa-label">
+      <div class="etapa-label-line etapa-label-line-left"></div>
+      <div class="etapa-label-text">Etapa 1 — Solicitud y Evaluación</div>
+      <div class="etapa-label-line"></div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-track"></div>
+
+      <div class="flow-step" data-step="0" onclick="openPanel(0)">
+        <div class="step-num-wrap"><div class="step-num">01</div></div>
+        <div class="step-card">
+          <div class="card-badge">Cliente</div>
+          <div class="card-title">Solicitud inicial</div>
+          <div class="card-desc">El cliente identifica una propiedad de interés y contacta a CEDBI directamente por correo electrónico. No existe portal formal de solicitud.</div>
+          <div class="card-divider"></div>
+          <div class="card-legal">Ley 171 · Ley 235</div>
+        </div>
+      </div>
+
+      <div class="flow-step" data-step="1" onclick="openPanel(1)">
+        <div class="step-num-wrap"><div class="step-num">02</div></div>
+        <div class="step-card">
+          <div class="card-badge">CEDBI / SUBI</div>
+          <div class="card-title">Validación de titularidad</div>
+          <div class="card-desc">CEDBI verifica en SUBI que la propiedad sea del gobierno. SUBI no contempla el universo completo de datos.</div>
+          <div class="card-divider"></div>
+          <div class="card-legal">Ley 171 · Ley 235</div>
+          <div class="card-exception">↳ Sin titular: Cert. desuso → DTOP → fin proceso</div>
+        </div>
+      </div>
+
+      <div class="flow-step" data-step="2" onclick="openPanel(2)">
+        <div class="step-num-wrap"><div class="step-num">03</div></div>
+        <div class="step-card">
+          <div class="card-badge">CEDBI</div>
+          <div class="card-title">Envío de requisitos</div>
+          <div class="card-desc">CEDBI prepara y envía lista oficial de documentos. Varía por tipo de entidad. Sin portal de instrucciones unificado.</div>
+          <div class="card-divider"></div>
+          <div class="card-legal">Reg. 9133 · Ley 2</div>
+        </div>
+      </div>
+
+      <div class="flow-step" data-step="3" onclick="openPanel(3)">
+        <div class="step-num-wrap"><div class="step-num">04</div></div>
+        <div class="step-card">
+          <div class="card-badge">Cliente</div>
+          <div class="card-title">Radicación de documentos</div>
+          <div class="card-desc">El cliente somete el expediente completo. Entrega física o por correo. Sin número de caso ni confirmación de recibo.</div>
+          <div class="card-divider"></div>
+          <div class="card-legal">Reg. 9133 · Ley 171</div>
+        </div>
+      </div>
+
+      <div class="flow-step" data-step="4" onclick="openPanel(4)">
+        <div class="step-num-wrap"><div class="step-num">05</div></div>
+        <div class="step-card">
+          <div class="card-badge">CEDBI</div>
+          <div class="card-title">Evaluación administrativa</div>
+          <div class="card-desc">Revisión manual del expediente con hoja de cotejo. Equipo de 6 personas. Notificación por email si faltan documentos.</div>
+          <div class="card-divider"></div>
+          <div class="card-legal">Ley 171 · Reg. 9133</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRIDGE -->
+  <div class="row-bridge"></div>
+
+  <!-- ROW 2 -->
+  <div class="flow-section">
+    <div class="etapa-label">
+      <div class="etapa-label-line etapa-label-line-left"></div>
+      <div class="etapa-label-text">Etapa 2 — Resolución y Cierre</div>
+      <div class="etapa-label-line"></div>
+    </div>
+    <div class="flow-row flow-row-2">
+      <div class="flow-track"></div>
+
+      <div class="flow-step" data-step="5" onclick="openPanel(5)">
+        <div class="step-num-wrap"><div class="step-num">06</div></div>
+        <div class="step-card">
+          <div class="card-badge">Dir. Ejecutiva</div>
+          <div class="card-title">Memorial explicativo</div>
+          <div class="card-desc">Sylvette Vélez redacta y firma el memorial para el comité. Solo ella puede firmarlo — genera cuello de botella crítico.</div>
+          <div class="card-divider"></div>
+          <div class="card-legal">Ley 171</div>
+        </div>
+      </div>
+
+      <div class="flow-step" data-step="6" onclick="openPanel(6)">
+        <div class="step-num-wrap"><div class="step-num">07</div></div>
+        <div class="step-card">
+          <div class="card-badge">Junta CEDBI</div>
+          <div class="card-title">Sesión del comité</div>
+          <div class="card-desc">Aprueba o deniega por mayoría. Reunión mensual. Puede aprobar, denegar o posponer cada caso presentado.</div>
+          <div class="card-divider"></div>
+          <div class="card-legal">Ley 171 · AAFAF · OGP</div>
+          <div class="card-exception">↳ Si deniega: Notifica cliente. Expediente cerrado.</div>
+        </div>
+      </div>
+
+      <div class="flow-step" data-step="7" onclick="openPanel(7)">
+        <div class="step-num-wrap"><div class="step-num">08</div></div>
+        <div class="step-card">
+          <div class="card-badge">Junta · CEDBI</div>
+          <div class="card-title">Resolución</div>
+          <div class="card-desc">Resolución formal con términos y condiciones. Validez: 3 meses. Sin trazabilidad luego de la aprobación.</div>
+          <div class="card-divider"></div>
+          <div class="card-legal">Ley 171</div>
+        </div>
+      </div>
+
+      <div class="flow-step" data-step="8" onclick="openPanel(8)">
+        <div class="step-num-wrap"><div class="step-num">09</div></div>
+        <div class="step-card">
+          <div class="card-badge">Todas las partes</div>
+          <div class="card-title">Contrato y cierre</div>
+          <div class="card-desc">Acuerdo escrito firmado por todas las partes. Registro en OCPR si aplica. CEDBI prepara informe de logros anual.</div>
+          <div class="card-divider"></div>
+          <div class="card-legal">Reg. 9133 · Ley 171</div>
+        </div>
+      </div>
+
+      <!-- spacer -->
+      <div class="flow-step" style="visibility:hidden; pointer-events:none;">
+        <div class="step-num-wrap"><div class="step-num" style="opacity:0">—</div></div>
+        <div class="step-card" style="opacity:0; min-height:160px;"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <span>Uso interno — Paoli Group · PRITS · AAFAF</span>
+  <span>Proyecto CEDBI / SUBI · Fase Piloto Discovery</span>
+  <span>01 de 03</span>
+</footer>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closePanel()"></div>
+
+<!-- PANEL -->
+<aside class="panel" id="panel">
+  <div class="panel-topbar">
+    <button class="panel-back" onclick="closePanel()">← Volver al proceso</button>
+    <span class="panel-counter" id="panel-counter">Paso 01 de 09</span>
+  </div>
+  <div class="panel-gold"></div>
+  <div class="panel-nav">
+    <span class="panel-nav-label">Paso</span>
+    <div class="nav-dot active" onclick="openPanel(0)">01</div>
+    <div class="nav-dot" onclick="openPanel(1)">02</div>
+    <div class="nav-dot" onclick="openPanel(2)">03</div>
+    <div class="nav-dot" onclick="openPanel(3)">04</div>
+    <div class="nav-dot" onclick="openPanel(4)">05</div>
+    <div class="nav-dot" onclick="openPanel(5)">06</div>
+    <div class="nav-dot" onclick="openPanel(6)">07</div>
+    <div class="nav-dot" onclick="openPanel(7)">08</div>
+    <div class="nav-dot" onclick="openPanel(8)">09</div>
+  </div>
+  <div class="panel-body" id="panel-body"></div>
+  <div class="panel-footer">
+    <button id="btn-prev" onclick="navPanel(-1)">← Paso anterior</button>
+    <button id="btn-next" class="btn-next" onclick="navPanel(1)">Siguiente paso →</button>
+  </div>
+</aside>
+
+<script>
+const steps = [
+  { num:'01', actor:'Cliente', title:'Solicitud inicial',
+    desc:'El cliente identifica una propiedad de interés y contacta a CEDBI directamente por correo electrónico. No existe portal formal de solicitud. El proceso comienza de manera completamente informal, sin número de caso, sin confirmación automática, sin SLA definido, sin trazabilidad para el solicitante ni para CEDBI.',
+    actorFull:'Cliente externo', actorRole:'Agencia Gubernamental · Municipio · NGO · Persona Natural',
+    canal:'Email directo a CEDBI — sin portal formal, sin número de caso, sin confirmación automática.',
+    leyes:[{name:'Ley 171',desc:'Potestad a CEDBI para gestionar bienes inmuebles públicos de Puerto Rico.'},{name:'Ley 235',desc:'Obliga a priorizar bienes del gobierno antes de arrendar propiedad privada.'}],
+    docs:['Email inicial al equipo CEDBI','Identificación de la propiedad de interés'],
+    hallazgo:'Sin registro formal — las solicitudes pueden perderse sin seguimiento. El cliente no sabe si su solicitud fue recibida ni cuánto tiempo tomará el proceso.',
+    excepcion:null },
+  { num:'02', actor:'CEDBI / SUBI', title:'Validación de titularidad',
+    desc:'CEDBI, mediante consulta, utiliza plataformas para validar la titularidad de la propiedad. Tiene como referencia SUBI, una herramienta con datos de propiedades públicas, pero que no contempla el universo completo de datos del gobierno.',
+    actorFull:'CEDBI / SUBI', actorRole:'Oficina de Legales · Equipo de Ingenieros',
+    canal:'Consulta manual en SUBI — sistema de inventario de bienes inmuebles del gobierno. Sin integración automática ni alertas de datos incompletos.',
+    leyes:[{name:'Ley 171',desc:'Potestad a CEDBI para gestionar bienes inmuebles públicos de Puerto Rico.'},{name:'Ley 235',desc:'Obliga a priorizar bienes del gobierno antes de arrendar propiedad privada.'}],
+    docs:['Búsqueda en sistema SUBI','Historial de transacciones de la propiedad','Certificación de titularidad'],
+    hallazgo:'SUBI presenta datos incompletos y duplicados. Si no se identifica titular, la propiedad se certifica en desuso y se asigna a DTOP como titular por defecto.',
+    excepcion:'↳ Si no hay titular — Cert. desuso → asigna a DTOP → fin proceso' },
+  { num:'03', actor:'CEDBI', title:'Envío de requisitos',
+    desc:'CEDBI prepara y envía al cliente una lista de requisitos documentales. La lista varía según el tipo de entidad solicitante y se transmite por correo electrónico. No existe una guía sistematizada ni un portal de instrucciones unificado.',
+    actorFull:'CEDBI', actorRole:'Equipo Legal y técnicos de CEDBI',
+    canal:'Email directo desde CEDBI al cliente — sin portal, sin acuse de recibo automático.',
+    leyes:[{name:'Reg. 9133',desc:'Establece los requisitos documentales para solicitudes ante CEDBI.'},{name:'Ley 2',desc:'Ley de Ética Gubernamental — rige la declaración jurada requerida al solicitante.'}],
+    docs:['Hoja de cotejo de documentos','Reglamento 9133','Declaración jurada Ley 2','Guía de solicitud','Manual de renta compuesta'],
+    hallazgo:'Lista de requisitos no sistematizada — varía por tipo de entidad y depende del criterio individual del oficial asignado.',
+    excepcion:null },
+  { num:'04', actor:'Cliente', title:'Radicación de documentos',
+    desc:'El cliente reúne y somete el expediente completo de documentos requeridos. La entrega se hace físicamente o por correo electrónico. No existe sistema de gestión de casos ni confirmación de recibo con número de expediente.',
+    actorFull:'Cliente externo', actorRole:'Municipio · Agencia Gov. · NGO · Persona Natural · Con Fines de Lucro',
+    canal:'Entrega física o por email — sin portal de radicación, sin número de caso, sin confirmación automática.',
+    leyes:[{name:'Reg. 9133',desc:'Establece los documentos requeridos para radicar una solicitud formal ante CEDBI.'},{name:'Ley 171',desc:'Marco general que rige el proceso de disposición de bienes inmuebles públicos.'}],
+    docs:['Propuesta del proyecto','Cert. CFSE al día','Póliza de responsabilidad pública','Plan de desarrollo','Declaración jurada Ley 2'],
+    hallazgo:'Sin sistema de gestión de casos — los expedientes se manejan manualmente y no existe trazabilidad del estatus de cada solicitud.',
+    excepcion:null },
+  { num:'05', actor:'CEDBI', title:'Evaluación administrativa',
+    desc:'CEDBI revisa el expediente radicado para verificar que todos los documentos requeridos estén completos y correctos. Se usa una hoja de cotejo manual. Si falta algún documento, se notifica al cliente por email para que complete el expediente.',
+    actorFull:'CEDBI', actorRole:'Equipo técnico y legal',
+    canal:'Revisión manual de expediente físico o digital — sin sistema de gestión, sin alertas automáticas de documentos faltantes.',
+    leyes:[{name:'Ley 171',desc:'Rige el proceso de evaluación y disposición de bienes inmuebles públicos.'},{name:'Reg. 9133',desc:'Define los criterios de evaluación administrativa aplicables a cada solicitud.'}],
+    docs:['Expediente completo del solicitante','Hoja de cotejo completada'],
+    hallazgo:'6 personas para todo el volumen de solicitudes — proceso 100% manual sin herramientas de gestión de casos ni automatización.',
+    excepcion:null },
+  { num:'06', actor:'Dir. Ejecutiva', title:'Memorial explicativo',
+    desc:'La Directora Ejecutiva de CEDBI redacta y firma el memorial explicativo que resume la solicitud y la recomendación del equipo técnico. Este documento es el insumo principal para la sesión del comité. Solo ella puede firmarlo, lo que crea un cuello de botella.',
+    actorFull:'Directora Ejecutiva', actorRole:'Sylvette Vélez — CEDBI',
+    canal:'Redacción manual en Word — sin plantilla estandarizada ni sistema de generación automática de documentos.',
+    leyes:[{name:'Ley 171',desc:'Requiere que la Directora Ejecutiva avale formalmente cada caso antes de la sesión del comité.'}],
+    docs:['Memorial explicativo firmado por Directora Ejecutiva','Tasación de la propiedad (vigencia 6 meses)','Cert. JP zona inundable'],
+    hallazgo:'Cuello de botella crítico — toda solicitud depende de la disponibilidad de una sola persona para avanzar al comité.',
+    excepcion:null },
+  { num:'07', actor:'Junta CEDBI', title:'Sesión del comité',
+    desc:'La Junta de CEDBI se reúne mensualmente para evaluar y votar los casos presentados. La Directora Ejecutiva presenta cada memorial. La Junta puede aprobar, denegar o posponer. Si deniega, se notifica al cliente y el expediente se cierra.',
+    actorFull:'Junta CEDBI', actorRole:'AAFAF · OGP · DDEC · Directora Ejecutiva CEDBI',
+    canal:'Reunión presencial mensual — sin sistema de votación digital ni registro automatizado de acuerdos.',
+    leyes:[{name:'Ley 171',desc:'Establece la composición de la Junta CEDBI y su autoridad para aprobar o denegar disposiciones.'}],
+    docs:['Memorial explicativo','Expediente completo del solicitante','Resolución post-aprobación'],
+    hallazgo:'Reunión mensual como único punto de decisión — genera esperas de hasta 4 semanas entre evaluación y resolución.',
+    excepcion:'↳ Si la Junta deniega — Notifica cliente. Expediente cerrado.' },
+  { num:'08', actor:'Junta · CEDBI', title:'Resolución',
+    desc:'La Junta emite una resolución formal con los términos y condiciones aprobados. No hay trazabilidad luego de la aprobación. No existe sistema de seguimiento de plazos ni alertas automáticas de vencimiento.',
+    actorFull:'Junta CEDBI', actorRole:'Sylvette Vélez · Junta CEDBI',
+    canal:'Notificación por email y correo físico — sin sistema de seguimiento de plazos ni alertas automáticas de vencimiento.',
+    leyes:[{name:'Ley 171',desc:'Rige la emisión de la resolución formal y los plazos de aceptación por parte de los municipios.'}],
+    docs:['Resolución formal firmada','Notificación a todas las partes involucradas'],
+    hallazgo:'Sin notificaciones automáticas — los municipios tienen 60 días para aceptar, pero no existe sistema de seguimiento de ese plazo.',
+    excepcion:null },
+  { num:'09', actor:'Todas las partes', title:'Contrato y cierre',
+    desc:'Se formaliza el acuerdo mediante un contrato escrito firmado por todas las partes. Si aplica, se registra en la Oficina del Comisionado de Instituciones Financieras (OCPR). CEDBI prepara un informe de logros anual. No existe seguimiento digital post-cierre.',
+    actorFull:'Todas las partes', actorRole:'CEDBI · Cliente · DTOP · OCPR (si aplica)',
+    canal:'Firma física del contrato — sin plataforma de firma digital ni sistema de seguimiento post-cierre.',
+    leyes:[{name:'Reg. 9133',desc:'Establece los requisitos del contrato de disposición y las obligaciones post-cierre.'},{name:'Ley 171',desc:'Marco legal que rige los contratos de uso, arrendamiento o transferencia de bienes inmuebles públicos.'}],
+    docs:['Acuerdo escrito firmado por todas las partes','Registro OCPR (si aplica)','Informe de logros anual'],
+    hallazgo:'Sin seguimiento digital post-cierre — no existe sistema para monitorear el cumplimiento del contrato ni las obligaciones del cliente.',
+    excepcion:null }
+];
+
+let current = -1;
+
+function openPanel(idx) {
+  current = idx;
+  const s = steps[idx];
+  document.getElementById('panel-counter').textContent = `Paso ${s.num} de 09`;
+  document.querySelectorAll('.nav-dot').forEach((d,i) => d.classList.toggle('active', i===idx));
+  document.getElementById('btn-prev').disabled = idx === 0;
+  document.getElementById('btn-next').disabled = idx === steps.length-1;
+  document.getElementById('btn-next').textContent = idx === steps.length-1 ? 'Volver al proceso →' : 'Siguiente paso →';
+
+  const leysHTML = s.leyes.map(l=>`<div class="law-card"><div class="law-name">${l.name}</div><div class="law-desc">${l.desc}</div></div>`).join('');
+  const docsHTML = s.docs.map(d=>`<div class="doc-item">${d}</div>`).join('');
+  const excHTML = s.excepcion ? `<div class="excepcion"><div class="excepcion-label">Excepción</div><div class="excepcion-text">${s.excepcion}</div></div>` : '';
+
+  document.getElementById('panel-body').innerHTML = `
+    <div class="panel-step-meta">
+      <div class="panel-badge">${s.actor}</div>
+      <div class="panel-step-label">Paso ${s.num} de 09</div>
+    </div>
+    <div class="panel-title">${s.title}</div>
+    <div class="panel-rule"></div>
+    <div class="panel-grid">
+      <div class="panel-col">
+        <div><div class="p-label">Descripción</div><div class="p-text">${s.desc}</div></div>
+        <div><div class="p-label">Actor responsable</div><div class="actor-card"><div class="actor-name">${s.actorFull}</div><div class="actor-role">${s.actorRole}</div></div></div>
+        <div><div class="p-label">Canal actual</div><div class="p-text">${s.canal}</div></div>
+        ${excHTML}
+      </div>
+      <div class="panel-col">
+        <div><div class="p-label">Marco legal</div>${leysHTML}</div>
+      </div>
+      <div class="panel-col">
+        <div><div class="p-label">Documentos requeridos</div>${docsHTML}</div>
+        <div class="hallazgo"><div class="hallazgo-label">Hallazgo</div><div class="hallazgo-text">${s.hallazgo}</div></div>
+      </div>
+    </div>`;
+  document.getElementById('panel-body').scrollTop = 0;
+  document.querySelectorAll('.flow-step').forEach(el => el.classList.toggle('active', parseInt(el.dataset.step)===idx));
+  document.getElementById('panel').classList.add('open');
+  document.getElementById('overlay').classList.add('active');
+}
+
+function closePanel() {
+  document.getElementById('panel').classList.remove('open');
+  document.getElementById('overlay').classList.remove('active');
+  document.querySelectorAll('.flow-step').forEach(el => el.classList.remove('active'));
+  current = -1;
+}
+
+function navPanel(dir) {
+  const n = current + dir;
+  if (n >= 0 && n < steps.length) openPanel(n);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape') closePanel();
+  if (current >= 0 && e.key==='ArrowRight') navPanel(1);
+  if (current >= 0 && e.key==='ArrowLeft') navPanel(-1);
+});
+</script>
+</body>
+</html>
